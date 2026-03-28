@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ipynb-mcp"
+version = "0.1.0"
+description = "Agent-agnostic MCP server for local JupyterLab notebook development"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.2.0",
+    "mcp[cli]>=1.20.0",
+    "requests>=2.32.0",
+    "websockets>=15.0.0",
+    "anyio>=4.5",
+]
+
+[project.optional-dependencies]
+jupyter = ["jupyterlab>=4.0"]
+
+[project.scripts]
+ipynb-mcp = "ipynb_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ipynb_mcp"]
