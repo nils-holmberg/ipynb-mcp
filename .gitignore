@@ -5,7 +5,7 @@
 # folder content
 log/*
 qmd/*
-src/*
+#src/*
 tmp/*
 vid/*
 
